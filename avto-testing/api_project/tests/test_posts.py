@@ -1,10 +1,10 @@
 import allure
 import pytest
 import requests
+import logging
 from unittest.mock import patch
 from api_project.models.post import Post
-from api_project.clients.posts_client import get_post
-from api_project.clients.posts_client import create_post
+from api_project.clients.posts_client import create_post, get_post
 from api_project.clients.posts_client import update_post
 from api_project.clients.posts_client import delete_post
 from api_project.clients.posts_client import update_post_put
@@ -83,30 +83,42 @@ def test_get_post_by_id(base_url, timeout, get_id):
 @allure.feature("Posts API")
 @allure.story("Получение поста")
 @allure.title("Проверка ожидаемой ошибки по таймауту")
-def test_get_post_timeout(base_url, timeout, post_id):
+def test_get_post_timeout(base_url, post_id, caplog):
     with allure.step("1 Шаг. Имитируется ошибка таймаута"):
+        caplog.set_level(logging.ERROR)
         with patch('api_project.clients.posts_client.requests.get') as mock_function:
-            mock_function.side_effect = requests.exceptions.Timeout
+            mock_function.side_effect = requests.exceptions.Timeout("Запрос ушел в ошибку по таймауту")
             with pytest.raises(requests.exceptions.Timeout) as exc_info:
                 get_post(base_url, 0.001, post_id)
+            logs_text = caplog.text
+            allure.attach(
+                logs_text,
+                name = "Логи таймаута",
+                attachment_type = allure.attachment_type.TEXT)
             allure.attach(
                 str(exc_info.value),
-                name = "Ошибка таймаут",
-                attachment_type = allure.attachment_type.TEXT)
+                name="Ошибка таймаута",
+                attachment_type=allure.attachment_type.TEXT)
 
 @allure.feature("Posts API")
 @allure.story("Получение поста")
 @allure.title("Проверка ожидаемой ошибки ConnectionError")
-def test_get_post_connection_error(base_url, timeout, post_id):
+def test_get_post_connection_error(base_url, timeout, post_id, caplog):
     with allure.step("Шаг 1. Имитируется ошибка ConnectionError"):
+        caplog.set_level(logging.ERROR)
         with patch('api_project.clients.posts_client.requests.get') as mock_function:
-            mock_function.side_effect = requests.exceptions.ConnectionError
+            mock_function.side_effect = requests.exceptions.ConnectionError("Логи ошибки по ConnectionError")
             with pytest.raises(requests.exceptions.ConnectionError) as exc_info:
                 get_post(base_url, timeout, post_id)
+            logs_text = caplog.text
             allure.attach(
-            str(exc_info.value),
-            name = "Ошибка Connection Error",
-            attachment_type = allure.attachment_type.TEXT)
+                logs_text,
+                name="Логи ошибка соединения",
+                attachment_type=allure.attachment_type.TEXT)
+            allure.attach(
+                str(exc_info.value),
+                name = "Ошибка подключения",
+                attachment_type = allure.attachment_type.TEXT)
 
 def test_get_post_headers(base_url, timeout, post_id):
     headers = {"Accept": "application/json"}
