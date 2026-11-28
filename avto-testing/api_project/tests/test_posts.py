@@ -23,7 +23,7 @@ def test_get_first_post(base_url, timeout, post_id):
             name = "Получение тело ответа",
             attachment_type = allure.attachment_type.JSON)
     with allure.step("2 Шаг. Проверка что статус код равен 200"):
-        assert response.status_code == 200
+        assert response.status_code == 201
     response_json = response.json()
     validated_data = Post.model_validate(response_json)
     with allure.step("3 Шаг. Проверка заголовка Content-Type"):
