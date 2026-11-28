@@ -19,6 +19,10 @@ jobs:
       - name: "Запуск тестов с alluredir"
         working-directory: avto-testing
         run: python -m pytest api_project/tests --alluredir=allure-results
+      - name: "Добавление окружения и версию python"
+        run: | 
+          echo "Environment= Test" > avto-testing/allure-results/environment.properties  
+          echo "PythonVersion= 3.12" >> avto-testing/allure-results/environment.properties
       - name: "Сохранение Allure-результатов"
         uses: actions/upload-artifact@v4
         with:
