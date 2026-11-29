@@ -1,3 +1,4 @@
+import os
 import allure
 import pytest
 import requests
@@ -130,13 +131,17 @@ def test_get_post_headers(base_url, timeout, post_id):
 @allure.story("Получение поста")
 @allure.title("Проверка присутствия параметра Authorization")
 def test_get_post_auth_token(base_url, timeout, post_id):
-    headers = {
-        "Authorization": "Bearer test-token"
-    }
+    api_token = os.getenv('API_TOKEN')
+    if api_token:
+        headers = {
+            "Authorization": f"Bearer {api_token}"
+        }
+    else:
+        raise ValueError("Переменная api_token пустой, токен отсутствует")
     response = get_post(base_url, timeout, post_id, headers=headers)
     assert response.status_code == 200
     with allure.step("Проверка заголовка Authorization"):
-        assert response.request.headers['Authorization'] == 'Bearer test-token'
+        assert response.request.headers['Authorization'] == f'Bearer {api_token}'
 
 @allure.feature("Posts API")
 @allure.story("Получение поста")
