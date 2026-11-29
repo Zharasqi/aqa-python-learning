@@ -1,0 +1,2 @@
+[32mINFO    [0m api_project.clients.posts_client:posts_client.py:19 POST https://jsonplaceholder.typicode.com/posts
+[32mINFO    [0m api_project.clients.posts_client:posts_client.py:21 Статус код равен:201

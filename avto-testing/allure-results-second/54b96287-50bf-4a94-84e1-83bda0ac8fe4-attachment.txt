@@ -1,0 +1,2 @@
+[32mINFO    [0m api_project.clients.posts_client:posts_client.py:6 GET https://jsonplaceholder.typicode.com/posts/1
+[32mINFO    [0m api_project.clients.posts_client:posts_client.py:9 Статус код равен:200

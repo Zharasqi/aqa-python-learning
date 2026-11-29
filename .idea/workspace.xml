@@ -7,9 +7,6 @@
     <list default="true" id="629dd733-3394-4013-8629-f8ec3c3c436c" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.github/workflows/tests.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/tests.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lesson_1_pathlib/lesson_1.py" beforeDir="false" afterPath="$PROJECT_DIR$/Lesson_1_pathlib/lesson_1.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/avto-testing/api_project/tests/test_posts.py" beforeDir="false" afterPath="$PROJECT_DIR$/avto-testing/api_project/tests/test_posts.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/avto-testing/pytest.log" beforeDir="false" afterPath="$PROJECT_DIR$/avto-testing/pytest.log" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -117,7 +114,7 @@
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "git-widget-placeholder": "main",
-    "last_opened_file_path": "/Users/zharas/Desktop/lesson_AQA/Lesson_5_OOP",
+    "last_opened_file_path": "/Users/zharas/Desktop/lesson_AQA/avto-testing/allure-results-third",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -129,17 +126,19 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/avto-testing/allure-results-third" />
+      <recent name="$PROJECT_DIR$/avto-testing/allure-report" />
       <recent name="$PROJECT_DIR$/Lesson_5_OOP" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/avto-testing/allure-results-second" />
       <recent name="$PROJECT_DIR$/" />
       <recent name="$PROJECT_DIR$/avto-testing/" />
       <recent name="$PROJECT_DIR$/validation_pydantic" />
       <recent name="$PROJECT_DIR$/clients" />
-      <recent name="$PROJECT_DIR$/test" />
     </key>
   </component>
-  <component name="RunManager" selected="Python tests.pytest for test_posts.test_get_post_auth_token">
+  <component name="RunManager">
     <configuration name="lesson_1" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="lesson_AQA" />
       <option name="ENV_FILES" value="" />

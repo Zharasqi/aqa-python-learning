@@ -1,0 +1,1 @@
+ERROR    api_project.clients.posts_client:posts_client.py:15 GET https://jsonplaceholder.typicode.com/posts/1 connection error

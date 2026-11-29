@@ -16,6 +16,11 @@ jobs:
             python-version: "3.12"
       - name: "Установка зависимости"
         run: python -m pip install -r requirements.txt
+      - name: "Установить Allure Commandline"
+        run: |
+            curl -L -o allure_2.46.1-1_all.deb https://github.com/allure-framework/allure2/releases/download/2.46.1/allure_2.46.1-1_all.deb
+            sudo dpkg -i allure_2.46.1-1_all.deb
+            allure --version
       - name: "Запуск тестов с alluredir"
         working-directory: avto-testing
         env:
@@ -32,3 +37,13 @@ jobs:
         with:
           name: allure-results-${{ github.run_number }}
           path: avto-testing/allure-results
+      - name: "Генерация Allure-отчетов"
+        if: always()
+        working-directory: avto-testing
+        run: allure generate allure-results -o allure-report-${{ github.run_number }}
+      - name: "Сохранение Allure-отчетов"
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-report-${{ github.run_number }}
+          path: avto-testing/allure-report-${{ github.run_number }}

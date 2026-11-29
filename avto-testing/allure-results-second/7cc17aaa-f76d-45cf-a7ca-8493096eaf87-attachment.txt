@@ -1,0 +1,1 @@
+[1m[31mERROR   [0m api_project.clients.posts_client:posts_client.py:12 GET https://jsonplaceholder.typicode.com/posts/1 timeout
