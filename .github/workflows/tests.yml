@@ -23,7 +23,7 @@ jobs:
         if: always()
         run: | 
           echo "Environment= Test" > avto-testing/allure-results/environment.properties  
-          echo "PythonVersion= 3.12" >> avto-testing/allure-results/environment.properties
+          echo "PythonVersion= $(python --version)" >> avto-testing/allure-results/environment.properties
       - name: "Сохранение Allure-результатов"
         if: always()
         uses: actions/upload-artifact@v4
