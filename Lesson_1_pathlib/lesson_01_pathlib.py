@@ -33,3 +33,10 @@ summary_file.write_text(
 summary_read = summary_file.read_text(encoding="utf-8")
 print()
 print(summary_read)
+
+
+path_folder = Path("previous-report")/ "history"
+if path_folder.is_dir():
+    shutil.copytree(path_folder, "allure-results/history")
+else:
+    print("История не найдена")

@@ -2,7 +2,9 @@ name: first-avto-test
 
 on:
   push:
-
+permissions:
+  contents: read
+  actions: read
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -32,6 +34,56 @@ jobs:
         run: | 
           echo "Environment= Test" > avto-testing/allure-results/environment.properties  
           echo "PythonVersion= $(python --version)" >> avto-testing/allure-results/environment.properties
+      - name: "Поиск предыдущего отчета"
+        id: previous_report
+        if: always()
+        env:
+          GH_TOKEN: ${{github.token}}
+          CURRENT_RUN_NUMBER: ${{github.run_number}}
+          WORKFLOW_NAME: ${{github.workflow}}
+          BRANCH_NAME: ${{github.ref_name}}
+        run: |
+          runs=$(gh run list \
+           --repo "$GITHUB_REPOSITORY" \
+           --workflow "$WORKFLOW_NAME" \
+           --branch "$BRANCH_NAME" \
+           --status completed \
+           --limit 100 \
+           --json databaseId,number \
+           --jq ".[] | select(.number < ($CURRENT_RUN_NUMBER | tonumber)) |
+           [.databaseId, .number] | @tsv")
+        
+          while IFS=$'\t' read -r run_id run_number; do
+           [ -z "$run_id" ] && continue
+          
+           artifact_name="allure-report-$run_number"
+          
+           found=$(gh api \
+            "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts" \
+            --paginate \
+            --jq ".artifacts[] |select(.name == \"$artifact_name\" and 
+            .expired == false) | .name")
+          
+           if [ -n "$found" ]; then
+            echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+            echo "artifact_name=$artifact_name" >> "$GITHUB_OUTPUT"
+            echo "Найден отчёт: $artifact_name"
+            break
+           fi
+          done <<< "$runs"
+
+      - name: "Скачать предыдущий отчёт"
+        if: always() && steps.previous_report.outputs.run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{steps.previous_report.outputs.artifact_name}}
+          path: avto-testing/previous-report
+          github-token: ${{github.token}}
+          run-id: ${{steps.previous_report.outputs.run_id}}
+      - name: "Перенести историю Allure"
+        if: always()
+        working-directory: avto-testing
+        run: python copy_history.py
       - name: "Сохранение Allure-результатов"
         if: always()
         uses: actions/upload-artifact@v4
